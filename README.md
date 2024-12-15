@@ -3,7 +3,12 @@
  - Temps de réalisation: 16 heures
  - Marche uniquement sur le Mainnet ETH => Chain ID : 1
  - La Barre de recherche dans le dashboard (ne marche pas)
- - Me contacter pour les clé supabase. [Par Mail](mailto:quennehen.alexis@icloud.com)
+
+Les clés de supabase:
+```env
+SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50anh1cGViZHlzY3hpanhlb21wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQxMzgwOTIsImV4cCI6MjA0OTcxNDA5Mn0.llEoUyyBoti5ZkcOj3HGi-PmQ9Ds__M01ByMU6C_Fzg
+SUPABASE_URL=https://ntjxupebdyscxijxeomp.supabase.co
+```
 
 ## Description
 Ce projet est un service de détection basé sur deux composants principaux :
