@@ -1,8 +1,9 @@
 # Service de Détection
 
- | Temps de réalisation: 16 heures
- | Marche uniquement sur le Mainnet ETH => Chain ID : 1
- | La Barre de recherche dans le dashboard (ne marche pas)
+ - Temps de réalisation: 16 heures
+ - Marche uniquement sur le Mainnet ETH => Chain ID : 1
+ - La Barre de recherche dans le dashboard (ne marche pas)
+ - Me contacter pour les clé supabase. [Par Mail](mailto:quennehen.alexis@icloud.com)
 
 ## Description
 Ce projet est un service de détection basé sur deux composants principaux :
