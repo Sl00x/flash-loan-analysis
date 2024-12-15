@@ -1,0 +1,24 @@
+version: "3.7"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: ./api/Dockerfile
+    restart: always
+    env_file: .env
+    volumes:
+      - ./api:/api
+    ports:
+      - 3100:3100
+
+  app:
+    build:
+      context: .
+      dockerfile: ./app/Dockerfile
+    restart: always
+    env_file: .env
+    volumes:
+      - ./app:/app
+    ports:
+      - 3000:3000

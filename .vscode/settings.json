@@ -1,0 +1,15 @@
+{
+    "[typescriptreact]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.sortImports": "always",
+      "source.organizeImports": "always",
+      "source.removeUnusedImports": "always"
+    },
+    "editor.tabSize": 2,
+    "typescript.preferences.importModuleSpecifier": "non-relative"
+  }
