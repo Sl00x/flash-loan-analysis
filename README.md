@@ -1,6 +1,8 @@
 # Service de Détection
 
  | Temps de réalisation: 16 heures
+ | Marche uniquement sur le Mainnet ETH => Chain ID : 1
+ | La Barre de recherche dans le dashboard (ne marche pas)
 
 ## Description
 Ce projet est un service de détection basé sur deux composants principaux :
