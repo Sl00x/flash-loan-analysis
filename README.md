@@ -1,5 +1,7 @@
 # Service de Détection
 
+ | Temps de réalisation: 16 heures
+
 ## Description
 Ce projet est un service de détection basé sur deux composants principaux :
 - **API**: Développée avec NestJS, elle utilise Supabase, Alchemy et ethers.js pour analyser et traiter les données blockchain.
