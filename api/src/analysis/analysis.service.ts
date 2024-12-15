@@ -43,7 +43,7 @@ export class AnalysisService {
       );
       return response.data[0].prices[0].value;
     } catch (error) {
-      this.logger.error(`Failed to fetch Token price: ${error.message}`);
+      this.logger.warn(`Failed to fetch Token price: ${error.message}`);
       throw new Error('Unable to fetch Token price');
     }
   }
@@ -241,10 +241,13 @@ export class AnalysisService {
     this.logger.debug(`Starting analysis for block number: ${blockNumber}`);
     try {
       const onChainBlock = await this.alchemy.core.getBlock(blockNumber);
-      const block = await this.blockService.create({
-        number: onChainBlock.number,
-        transaction_count: onChainBlock.transactions.length,
-      });
+      let block = await this.blockService.findOne('number', blockNumber);
+      if (!block) {
+        block = await this.blockService.create({
+          number: onChainBlock.number,
+          transaction_count: onChainBlock.transactions.length,
+        });
+      }
       const transactionAnalysed: TransactionDto[] = [];
       this.logger.debug(`Fetched block data: ${JSON.stringify(block)}`);
 

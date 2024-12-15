@@ -17,7 +17,6 @@ export class TransactionService {
   ) {}
 
   async create(transactions: TransactionDto[]) {
-    console.log(transactions);
     const { data, error } = await this.supabase
       .from('transactions')
       .upsert(transactions)

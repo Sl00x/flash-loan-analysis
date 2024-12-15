@@ -15,7 +15,7 @@ export class BlockService {
     const { data, error } = await this.supabase
       .from('block')
       .upsert(block)
-      .select()
+      .select('*, transactions(*)')
       .single();
     if (error) throw new BadRequestException();
     return data;
