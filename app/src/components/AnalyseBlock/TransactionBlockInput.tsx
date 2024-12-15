@@ -18,7 +18,7 @@ const TransactionBlockInput = (props: Props) => {
         value={props.value}
         onChange={props.onChange}
         className="border border-black/10 rounded-md text-black bg-black/5 h-full w-full outline-none px-2 py-2 z-9 "
-        placeholder="Select Transaction Hash / Block Number to scan..."
+        placeholder="Select Block Number to scan..."
       />
       <Button
         size="sm"

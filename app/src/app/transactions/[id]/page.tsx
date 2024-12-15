@@ -1,38 +1,44 @@
 "use client";
-import { useGetTransactionAnalysedQuery } from "@/features/api/root-api";
+import { useGetTransactionQuery } from "@/features/api/root-api";
 import { getColorFromPercentage } from "@/utils/color";
-import { Card } from "@material-tailwind/react";
+import { Button, Card } from "@material-tailwind/react";
 import { RiExternalLinkLine } from "@remixicon/react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { buildStyles, CircularProgressbar } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 
 export default function DetailsTransaction() {
   const params = useParams();
-  const { data: transaction } = useGetTransactionAnalysedQuery(
-    params.id as string,
-    {
-      skip: !params.id,
-    }
-  );
+  const router = useRouter();
+  const { data: transaction } = useGetTransactionQuery(params.id as string, {
+    skip: !params.id,
+  });
   if (!params.id || !transaction) return;
   return (
     <div className="space-y-4">
+      <Button
+        color="black"
+        size="sm"
+        variant="outlined"
+        onClick={() => router.back()}
+      >
+        Go back
+      </Button>
       <div className="grid grid-cols-6 gap-4">
         <div className="col-span-2">
           <Card className="flex flex-col justify-center items-center p-4 space-y-4 w-full">
             <div style={{ width: 200, height: 200 }}>
               <CircularProgressbar
-                value={(transaction.attack.score / 6) * 100}
-                text={`${((transaction.attack.score / 6) * 100).toFixed(2)}%`}
+                value={(transaction.details.score / 6) * 100}
+                text={`${((transaction.details.score / 6) * 100).toFixed(2)}%`}
                 styles={buildStyles({
                   rotation: 0.75,
                   strokeLinecap: "butt",
                   textSize: "16px",
                   pathTransitionDuration: 0.5,
                   pathColor: getColorFromPercentage(
-                    (transaction.attack.score / 6) * 100
+                    (transaction.details.score / 6) * 100
                   ),
                   textColor: "black",
                   trailColor: "white",
@@ -44,34 +50,34 @@ export default function DetailsTransaction() {
             </div>
             <div className="w-full flex flex-col space-y-2 items-center">
               <span className="uppercase font-semibold">
-                Severity: {transaction.attack.severity}
+                Severity: {transaction.severity}
               </span>
               <div className="w-full h-[1px] bg-black/5" />
               <div className="flex justify-between px-4 items-center w-full">
                 <span className="font-semibold">Logs Scoring</span>
                 <span className="uppercase text-black/50">
-                  {transaction.attack.scoring.logs}
+                  {transaction.details.scoring.logs}
                 </span>
               </div>
               <div className="w-full h-[1px] bg-black/5" />
               <div className="flex justify-between px-4 items-center w-full">
                 <span className="font-semibold">Events Scoring</span>
                 <span className="uppercase text-black/50">
-                  {transaction.attack.scoring.events}
+                  {transaction.details.scoring.events}
                 </span>
               </div>
               <div className="w-full h-[1px] bg-black/5" />
               <div className="flex justify-between px-4 items-center w-full">
                 <span className="font-semibold">Transfer Scoring</span>
                 <span className="uppercase text-black/50">
-                  {transaction.attack.scoring.transfers}
+                  {transaction.details.scoring.transfers}
                 </span>
               </div>
               <div className="w-full h-[1px] bg-black/5" />
               <div className="flex justify-between px-4 items-center w-full">
                 <span className="font-semibold">Total Scoring</span>
                 <span className="uppercase text-black/50">
-                  {transaction.attack.score}
+                  {transaction.details.score}
                 </span>
               </div>
             </div>
@@ -84,9 +90,9 @@ export default function DetailsTransaction() {
             <div className="flex justify-between px-4 items-center w-full">
               <span className="font-semibold text-xs">Transaction Hash</span>
               <div className="uppercase text-black/50 text-xs flex space-x-4">
-                {transaction.attack.txHash}
+                {transaction.txHash}
                 <Link
-                  href={`https://etherscan.io/tx/${transaction.attack.txHash}`}
+                  href={`https://etherscan.io/tx/${transaction.txHash}`}
                   target="_blank"
                 >
                   <RiExternalLinkLine
@@ -116,7 +122,7 @@ export default function DetailsTransaction() {
                 Flash Loan Detection
               </span>
 
-              {transaction.attack.isFlashLoan ? (
+              {transaction.details.isFlashLoan ? (
                 <span className="bg-blue-100 border border-blue-400 text-blue-800 text-sm px-2 rounded-full">
                   Flash Loan
                 </span>
@@ -128,48 +134,32 @@ export default function DetailsTransaction() {
             </div>
             <div className="w-full h-[1px] bg-black/5" />
             <div className="flex justify-between px-4 items-center w-full">
-              <span className="font-semibold text-xs">From Block</span>
-              <div className="uppercase text-black/50 text-xs flex space-x-4">
-                {transaction.blockNumber}
-                <Link
-                  href={`https://etherscan.io/block/${transaction.blockNumber}`}
-                  target="_blank"
-                >
-                  <RiExternalLinkLine
-                    size={14}
-                    className="cursor-pointer hover:text-opacity-50"
-                  />
-                </Link>
-              </div>
-            </div>
-            <div className="w-full h-[1px] bg-black/5" />
-            <div className="flex justify-between px-4 items-center w-full">
               <span className="font-semibold text-xs">Chain ID</span>
               <span className="uppercase text-black/50 text-xs">
-                {transaction.attack.chainId}
+                {transaction.chainId}
               </span>
             </div>
             <div className="w-full h-[1px] bg-black/5" />
             <div className="flex justify-between px-4 items-center w-full">
               <span className="font-semibold text-xs">Amount Lost (ETH)</span>
               <span className="uppercase text-black/50 text-xs">
-                {transaction.attack.lostEth}
+                {transaction.details.lostEth}
               </span>
             </div>
             <div className="w-full h-[1px] bg-black/5" />
             <div className="flex justify-between px-4 items-center w-full">
               <span className="font-semibold text-xs">Amount Lost (USD)</span>
               <span className="uppercase text-black/50 text-xs">
-                $ {parseFloat(transaction.attack.amountLostUSD).toFixed(2)}
+                $ {parseFloat(transaction.details.amountLostUSD).toFixed(2)}
               </span>
             </div>
             <div className="w-full h-[1px] bg-black/5" />
             <div className="flex justify-between px-4 items-center w-full">
               <span className="font-semibold text-xs">Attacker Address</span>
               <div className="uppercase text-black/50 text-xs flex space-x-4">
-                {transaction.attack.attackerAddress}
+                {transaction.details.attackerAddress}
                 <Link
-                  href={`https://etherscan.io/address/${transaction.attack.attackerAddress}`}
+                  href={`https://etherscan.io/address/${transaction.details.attackerAddress}`}
                   target="_blank"
                 >
                   <RiExternalLinkLine
@@ -183,9 +173,9 @@ export default function DetailsTransaction() {
             <div className="flex justify-between px-4 items-center w-full">
               <span className="font-semibold text-xs">Victim Address</span>
               <div className="uppercase text-black/50 text-xs flex space-x-4">
-                {transaction.attack.victimAddress}
+                {transaction.details.victimAddress}
                 <Link
-                  href={`https://etherscan.io/address/${transaction.attack.victimAddress}`}
+                  href={`https://etherscan.io/address/${transaction.details.victimAddress}`}
                   target="_blank"
                 >
                   <RiExternalLinkLine

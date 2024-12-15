@@ -1,56 +1,57 @@
-import { Transaction, TransactionAnalysed } from "@/interfaces/Transaction";
+import { Block } from "@/interfaces/Block";
+import { Transaction } from "@/interfaces/Transaction";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { getFetchBaseQuery } from "./constant-api";
 
 export const rootApi = createApi({
   reducerPath: "rootApi",
   baseQuery: getFetchBaseQuery(""),
-  tagTypes: ["TRANSACTION"],
+  tagTypes: ["BLOCK", "TRANSACTION"],
   keepUnusedDataFor: 60,
   endpoints: (builder) => ({
-    getLastFive: builder.query<Transaction[], void>({
+    getLastBlock: builder.query<Block[], void>({
       query: () => ({
-        url: "/transaction/last",
+        url: "/block/last",
       }),
-      providesTags: ["TRANSACTION"],
+      providesTags: ["BLOCK"],
     }),
 
-    getTransactionAnalysed: builder.query<TransactionAnalysed, string>({
-      query: (id: string) => ({
-        url: `/transaction/analysed/${id}`,
-      }),
-      providesTags: ["TRANSACTION"],
-    }),
-    getAllTransaction: builder.query<TransactionAnalysed[], void>({
+    getAllBlock: builder.query<Block[], void>({
       query: () => ({
-        url: `/transaction`,
+        url: `/block`,
       }),
-      providesTags: ["TRANSACTION"],
+      providesTags: ["BLOCK"],
     }),
-    getLastAnalysedFive: builder.query<TransactionAnalysed[], void>({
-      query: () => ({
-        url: "/transaction/last/analysed",
-      }),
-      providesTags: ["TRANSACTION"],
-    }),
-    startAnalyse: builder.mutation<
-      void,
-      { blockNumber?: number; transactionHash?: string }
-    >({
+
+    startScan: builder.mutation<Block, { blockNumber: number }>({
       query: (body) => ({
         url: "/block",
         method: "POST",
         body,
       }),
-      invalidatesTags: ["TRANSACTION"],
+      invalidatesTags: ["BLOCK", "TRANSACTION"],
+    }),
+
+    getTransaction: builder.query<Transaction, string>({
+      query: (id: string) => ({
+        url: `/transaction/${id}`,
+      }),
+      providesTags: ["TRANSACTION"],
+    }),
+
+    getAllTransactionFromBlock: builder.query<Transaction[], string>({
+      query: (id: string) => ({
+        url: `/block/${id}/transactions`,
+      }),
+      providesTags: ["TRANSACTION"],
     }),
   }),
 });
 
 export const {
-  useGetLastFiveQuery,
-  useGetTransactionAnalysedQuery,
-  useStartAnalyseMutation,
-  useGetLastAnalysedFiveQuery,
-  useGetAllTransactionQuery,
+  useStartScanMutation,
+  useGetAllBlockQuery,
+  useGetAllTransactionFromBlockQuery,
+  useGetLastBlockQuery,
+  useGetTransactionQuery,
 } = rootApi;

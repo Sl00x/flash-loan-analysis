@@ -1,12 +1,13 @@
-import { Module, Global } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { Database } from 'src/schema/database.types';
 
 @Global()
 @Module({
   providers: [
     {
       provide: 'SUPABASE_CLIENT',
-      useFactory: (): SupabaseClient => {
+      useFactory: (): SupabaseClient<Database> => {
         const supabaseUrl = process.env.SUPABASE_URL;
         const supabaseKey = process.env.SUPABASE_KEY;
 
@@ -14,7 +15,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
           throw new Error('Supabase URL and Key must be provided.');
         }
 
-        return createClient(supabaseUrl, supabaseKey);
+        return createClient<Database>(supabaseUrl, supabaseKey);
       },
     },
   ],

@@ -4,6 +4,7 @@ import { BlockModule } from './block/block.module';
 import { EtherModule } from './ether/ether.module';
 import { SupabaseModule } from './supabase/supabase.module';
 import { TransactionModule } from './transaction/transaction.module';
+import { AnalysisModule } from './analysis/analysis.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { TransactionModule } from './transaction/transaction.module';
     TransactionModule,
     BlockModule,
     EtherModule,
+    AnalysisModule,
   ],
   controllers: [],
   providers: [],

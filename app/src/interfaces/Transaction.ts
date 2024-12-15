@@ -1,35 +1,25 @@
 export interface Transaction {
   id: string;
-  created_at: string;
-  hash: string;
-  blockNumber: number;
-  from: string;
-  to: string;
-  value: string;
-}
-
-export interface TransactionAnalysed {
-  id: string;
-  created_at: string;
-  blockNumber: number;
-  isAttack: boolean;
-  attack: AttackObject;
-}
-
-export interface AttackObject {
   txHash: string;
   chainId: number;
-  score: number;
-  scoring: {
-    logs: number;
-    events: number;
-    transfers: number;
-  };
-  attackerAddress: string;
-  isFlashLoan: boolean;
-  attackTime: number;
-  victimAddress: string;
-  lostEth: string;
-  amountLostUSD: string;
+  details: TransactionDetails;
+  isAttack: boolean;
   severity: string;
+}
+
+export interface TransactionDetails {
+  score: number;
+  scoring: TransactionDetailsScoring;
+  attackTime: number;
+  isFlashLoan: boolean;
+  amountLostUSD: string;
+  lostEth: string;
+  victimAddress: string;
+  attackerAddress: string;
+}
+
+export interface TransactionDetailsScoring {
+  logs: number;
+  events: number;
+  transfers: number;
 }

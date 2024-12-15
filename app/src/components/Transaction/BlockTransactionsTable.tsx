@@ -1,27 +1,31 @@
 "use client";
 import { ScoreProgressBar } from "@/components/Transaction/ProgressBar";
-import { useGetLastAnalysedFiveQuery } from "@/features/api/root-api";
+import { useGetAllTransactionFromBlockQuery } from "@/features/api/root-api";
 import { truncateString } from "@/utils/text-format";
 import { Button, Typography } from "@material-tailwind/react";
 import { useRouter } from "next/navigation";
 
 const TABLE_HEAD = [
   "",
-  "Block",
   "Chain",
   "Score",
   "Severity",
   "Flash Loan Detection",
   "Attack Detection",
-  "More",
+  "Details",
 ];
 
-export const TransactionAnalysedTable = () => {
-  const { data: transactions } = useGetLastAnalysedFiveQuery();
+interface Props {
+  id: string;
+}
+export const BlockTransactionsTable = (props: Props) => {
+  const { data: transactions } = useGetAllTransactionFromBlockQuery(props.id, {
+    skip: !props.id,
+  });
   const router = useRouter();
   if (!transactions) return;
   return (
-    <table className="w-full min-w-max table-auto text-left ">
+    <table className="w-full min-w-max table-auto text-left border border-black/10 rounded-lg">
       <thead className="border-b border-black/10 bg-white ">
         <tr>
           {TABLE_HEAD.map((head) => (
@@ -54,7 +58,7 @@ export const TransactionAnalysedTable = () => {
                   color="blue-gray"
                   className="font-bold"
                 >
-                  {truncateString(transaction.attack.txHash, 20)}
+                  {truncateString(transaction.txHash, 20)}
                 </Typography>
               </td>
               <td className="p-4">
@@ -62,7 +66,18 @@ export const TransactionAnalysedTable = () => {
                   variant="small"
                   className="font-normal text-gray-600"
                 >
-                  {transaction.blockNumber}
+                  {transaction.chainId}
+                </Typography>
+              </td>
+              <td className="p-4">
+                <ScoreProgressBar score={transaction.details.score} />
+              </td>
+              <td className="p-4">
+                <Typography
+                  variant="small"
+                  className="font-normal text-gray-600"
+                >
+                  {transaction.severity}
                 </Typography>
               </td>
               <td className="p-4">
@@ -70,31 +85,7 @@ export const TransactionAnalysedTable = () => {
                   variant="small"
                   className="font-normal text-gray-600"
                 >
-                  {transaction.attack.chainId}
-                </Typography>
-              </td>
-              <td className="p-4">
-                <Typography
-                  variant="small"
-                  className="font-normal text-gray-600"
-                >
-                  <ScoreProgressBar score={transaction.attack.score} />
-                </Typography>
-              </td>
-              <td className="p-4">
-                <Typography
-                  variant="small"
-                  className="font-normal text-gray-600"
-                >
-                  {transaction.attack.severity}
-                </Typography>
-              </td>
-              <td className="p-4">
-                <Typography
-                  variant="small"
-                  className="font-normal text-gray-600"
-                >
-                  {transaction.attack.isFlashLoan ? (
+                  {transaction.details.isFlashLoan ? (
                     <span className="bg-blue-100 border border-blue-400 text-blue-800 text-sm px-2 rounded-full">
                       Flash Loan
                     </span>

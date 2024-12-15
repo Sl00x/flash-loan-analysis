@@ -1,12 +1,12 @@
 "use client";
 
 import TransactionBlockInput from "@/components/AnalyseBlock/TransactionBlockInput";
-import { useStartAnalyseMutation } from "@/features/api/root-api";
+import { useStartScanMutation } from "@/features/api/root-api";
 import { RiScan2Line } from "@remixicon/react";
 import { useState } from "react";
 
 export const StartScanBlock = () => {
-  const [startAnalayse, { isLoading }] = useStartAnalyseMutation();
+  const [startScan, { isLoading }] = useStartScanMutation();
   const [data, setData] = useState("");
   return (
     <div className="w-full bg-white border border-black/10 shadow-sm rounded-lg p-10 flex flex-col items-center justify-center space-y-4">
@@ -20,17 +20,11 @@ export const StartScanBlock = () => {
         onChange={(e) => setData(e.target.value)}
         onClick={() => {
           if (data.length <= 0) return;
-          if (data.includes("0x")) {
-            startAnalayse({ transactionHash: data });
-          } else {
-            startAnalayse({ blockNumber: parseInt(data) });
-          }
+          startScan({ blockNumber: parseInt(data) });
         }}
         loading={isLoading}
       />
-      {isLoading && (
-        <span>{"En cours d'analyse cela pe prend quelque minutes..."}</span>
-      )}
+      {isLoading && <span>{"Wait, analysis in progress..."}</span>}
     </div>
   );
 };

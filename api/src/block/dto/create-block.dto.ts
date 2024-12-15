@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import { IsNotEmpty, IsNumber } from 'class-validator';
 
 export class CreateBlockDto {
   @ApiProperty({
@@ -10,13 +10,4 @@ export class CreateBlockDto {
   @IsNumber()
   @IsNotEmpty()
   blockNumber?: number;
-
-  @ApiProperty({
-    description: 'The number of the block to retrieve',
-    example: 17000000,
-    type: Number,
-  })
-  @IsString()
-  @IsNotEmpty()
-  transactionHash?: string;
 }
