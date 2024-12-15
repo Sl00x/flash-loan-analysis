@@ -125,22 +125,22 @@ Exemple:
 ## 4. Outils Utilisés
 ### Alchemy
 
-  Pourquoi ? :
-        - Gratuit pour démarrer et simple à configurer.
-        - Fournit toutes les fonctionnalités nécessaires pour accéder aux données de blocs et transactions blockchain.
-        - Propose un dashboard intuitif pour gérer et monitorer les projets.
+Pourquoi ? :
+     - Gratuit pour démarrer et simple à configurer.
+     - Fournit toutes les fonctionnalités nécessaires pour accéder aux données de blocs et transactions blockchain.
+     - Propose un dashboard intuitif pour gérer et monitorer les projets.
 
 ### ethers.js
 
-  Pourquoi pas web3.js ? :
-        - ethers.js offre une API plus légère et performante.
-        - Contrairement à web3.js, ethers.js est exempt de problèmes de sécurité récents, comme la faille décrite [Web3.JS Backdoor in Solana](https://thehackernews.com/2024/12/researchers-uncover-backdoor-in-solanas.html)
-        - Utils pour formater, convertir les données.
+Pourquoi ether.js et pas web3.js ? :
+     - ethers.js offre une API plus légère et performante.
+     - Contrairement à web3.js, ethers.js est exempt de problèmes de sécurité récents, comme la faille décrite [Web3.JS Backdoor in Solana](https://thehackernews.com/2024/12/researchers-uncover-backdoor-in-solanas.html)
+     - Utils pour formater, convertir les données.
 
 ### Supabase
 
-  Pourquoi ? :
-        - Permet de sauvegarder facilement les données d'analyse.
-        - Offre une interface simple pour tester et gérer les données.
-        - Possibilité de faire du temps réel
-        - Implémentation rapide.
+Pourquoi ? :
+     - Permet de sauvegarder facilement les données d'analyse.
+     - Offre une interface simple pour tester et gérer les données.
+     - Possibilité de faire du temps réel
+     - Implémentation rapide.
