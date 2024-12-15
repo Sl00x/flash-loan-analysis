@@ -55,6 +55,18 @@ Ce projet utilise Docker pour un environnement de développement simplifié. **N
 ## 2. Instructions de Configuration et d'Exécution
 ### 1. Analyse de la Détection
   Le service de détection utilise 3 critères principaux pour évaluer les transactions et détecter des activités suspectes. Ces critères sont scorés sur une échelle de 0 (faible) à 6 (critique) :
+  - Je fais le scoring sur trois facteur d'une attack Flash Loan comment celle d'Euler.
+     - (1) Les logs : les transactions son génralement composé de moins d'une dixaines de logs (TransactionReceipt>Logs)
+        - Donc plus y'en plus un contract a intérager avec d'autre. (Ce qui peu être problèmatique, pas forcément)
+        - Les transaction en moyen son en dessous des 10 logs
+     - (2) Les Transfere de fonds excessif
+        - Pour le principe de cette exploit c'est de transferer des sommes énormes en millions
+     - (3) Les Topics des Events les exploits ou il y a un problème contient quelque fonction d'un contract FlashLoan:
+        - Borrow
+        - FlashLoan
+        - Repay
+        - RequestRepay
+        - Et Beaucoup de Transfere (enormément)
 
   - Analyse du nombre de logs des transactions :
       - Chaque transaction est évaluée en fonction du nombre de logs générés.
